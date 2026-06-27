@@ -1,11 +1,18 @@
 # Java Demo Application
 
-Java 17 / Spring Boot / Gradle による教材用デモアプリケーションです。
+Java 17 / Spring Boot / Gradle による AIコーディング教材用テンプレートです。
 
 ## 要件
 
 - Java 17以上
 - Gradle 8.8以上
+
+## 含まれるライブラリ
+
+- **Spring Data JPA** - ORM (データベースアクセス)
+- **HikariCP** - JDBC コネクションプール（自動設定）
+- **SQLite** - ファイルベースのデータベース
+- **Lombok** - ボイラープレートコード削減
 
 ## ビルド
 
@@ -28,7 +35,43 @@ Java 17 / Spring Boot / Gradle による教材用デモアプリケーション�
 java -jar build/libs/java_demo-0.0.1-SNAPSHOT.jar
 ```
 
-ブラウザで `http://localhost:8080` を開くと、「demo起動中」と表示されます。
+## データベース
+
+SQLite がファイルベースで `demo.db` に保存されます。
+HikariCP による自動コネクションプーリングが有効です。
+
+## 実装課題
+
+このプロジェクトを拡張してください：
+
+### 課題1: ログイン機能の実装
+Spring Security を使用して、以下を実装してください：
+
+1. **build.gradle に依存ライブラリを追加**
+   ```gradle
+   implementation 'org.springframework.boot:spring-boot-starter-security'
+   implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+   testImplementation 'org.springframework.security:spring-security-test'
+   ```
+
+2. SecurityConfig クラスを作成し、Spring Security の設定を行う
+
+3. ログイン画面（login.html）を作成
+
+4. ポータル画面（portal.html）を作成
+
+5. ログイン～ポータル表示～ログオフのフローを実装
+
+**要件：**
+- ログインユーザー: user / password
+- ログイン後は /portal にリダイレクト
+- ログオフボタンでセッション削除
+- ログインなしで /portal にアクセスすると /login にリダイレクト
+
+### 課題2: ユーザー情報をデータベースに保存（オプション）
+- User エンティティを作成
+- UserRepository を作成（Spring Data JPA）
+- 起動時にサンプルユーザーをDBに挿入
 
 ## GitHub Actions でのリリース
 

@@ -1,6 +1,13 @@
 server:
   port: 8080
 
-app:
-  rp-id: localhost
-  rp-name: Java Passkey Demo
+spring:
+  datasource:
+    url: jdbc:sqlite:demo.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
