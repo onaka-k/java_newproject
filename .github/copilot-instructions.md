@@ -14,3 +14,7 @@
 - Java 17、Spring Boot 3、Gradle の構成に従ってください。
 - 認証と認可には Spring Security を使用してください。
 - テストコードは JUnit 5 と Mockito を使用し、異常系や境界値を含めて網羅的に作成してください。
+
+## データベース・データモデルのルール
+- このプロジェクトの正解となるDBスキーマ（テーブル定義）は、すべて `src/main/resources/schema.sql` に格納されています。
+- **新しい機能、Entity、Repository、Service、Controller、およびJUnitのテストコードを生成する際は、必ずこの `schema.sql` のテーブル定義とリレーションを最優先で読み込み、整合性を持たせてください。**
