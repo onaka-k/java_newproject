@@ -34,10 +34,10 @@ jobs:
       - name: Prepare release asset
         run: |
           TAG_NAME="${GITHUB_REF_NAME}"
-          cp build/libs/java_passkeydemo-0.0.1-SNAPSHOT.jar build/libs/java_passkeydemo-${TAG_NAME}.jar
+          cp build/libs/java_demo-0.0.1-SNAPSHOT.jar build/libs/java_demo-${TAG_NAME}.jar
 
       - name: Create GitHub Release and upload jar
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/java_passkeydemo-${{ github.ref_name }}.jar
+          files: build/libs/java_demo-${{ github.ref_name }}.jar
           generate_release_notes: true

@@ -1,6 +1,6 @@
 import java.net.URI
 
-rootProject.name = 'java_passkeydemo'
+rootProject.name = 'java_demo'
 
 def parseProxy = { String value ->
 	if (!value) {
