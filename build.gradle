@@ -1,16 +1,19 @@
 buildscript {
     repositories {
         mavenCentral()
+        gradlePluginPortal()
     }
     dependencies {
         classpath 'org.springframework.boot:spring-boot-gradle-plugin:3.3.6'
         classpath 'io.spring.gradle:dependency-management-plugin:1.1.6'
+        classpath 'com.google.cloud.tools:jib-gradle-plugin:3.4.4'
     }
 }
 
 apply plugin: 'java'
 apply plugin: 'org.springframework.boot'
 apply plugin: 'io.spring.dependency-management'
+apply plugin: 'com.google.cloud.tools.jib'
 
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
@@ -45,4 +48,22 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+jib {
+    from {
+        image = 'eclipse-temurin:17-jre'
+    }
+    to {
+        image = findProperty('ecrImage') ?: System.getenv('ECR_IMAGE') ?: '000000000000.dkr.ecr.ap-northeast-1.amazonaws.com/java-newproject:latest'
+        auth {
+            username = findProperty('ecrUsername') ?: System.getenv('ECR_USERNAME')
+            password = findProperty('ecrPassword') ?: System.getenv('ECR_PASSWORD')
+        }
+    }
+    container {
+        ports = ['8080']
+        creationTime = 'USE_CURRENT_TIMESTAMP'
+        jvmFlags = ['-Dfile.encoding=UTF-8']
+    }
 }

@@ -81,6 +81,15 @@ Spring Security を使用して、以下を実装してください：
 - UserRepository を作成（Spring Data JPA）
 - 起動時にサンプルユーザーをDBに挿入
 
+## デプロイ手順（ECR / ECS）
+
+ECR へのイメージ push や ECS へのデプロイ手順は、README ではなく専用ドキュメントを参照してください。
+
+- ECR/ECS の最短起動手順: `docs/ECS_Express_最短手順.md`
+
+補足:
+- デプロイ用スクリプト: `ecrinstall.ps1`
+
 ## GitHub Actions でのリリース
 
 タグをpushすると自動でビルドして GitHub Releases に添付します。
